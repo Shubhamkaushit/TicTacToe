@@ -1,5 +1,7 @@
 package demo.models;
 
+import java.util.Scanner;
+
 public class Player {
 
     private String name;
@@ -37,5 +39,15 @@ public class Player {
         this.ptype = ptype;
     }
 
+    public Move decidMove(GameBoard board){
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the row in which you want to make the move");
+        int row = sc.nextInt();
+        System.out.println("Enter the col in which you want to make the move");
+        int col = sc.nextInt();
+
+        return new Move(this, new Cell(row, col));
+    }
     
 }
